@@ -11,9 +11,11 @@ targets:
       - name: Generate AppIcon
         script: |
           ICON_DIR="$SRCROOT/App/Assets.xcassets/AppIcon.appiconset"
-          base64 -d "$ICON_DIR/icon-1024.png.b64" > "$ICON_DIR/icon-1024.png"
+          /usr/bin/python3 -c "import base64,sys; open(sys.argv[2],'wb').write(base64.b64decode(open(sys.argv[1]).read()))" "$ICON_DIR/icon-1024.png.b64" "$ICON_DIR/icon-1024.png"
+          for s in 40 58 60 80 87 120 180; do sips -z $s $s "$ICON_DIR/icon-1024.png" --out "$ICON_DIR/icon-$s.png" >/dev/null; done
     settings:
       base:
         PRODUCT_BUNDLE_IDENTIFIER: com.xiaoji.app
         INFOPLIST_FILE: App/Info.plist
         ASSETCATALOG_COMPILER_APPICON_NAME: AppIcon
+        ENABLE_USER_SCRIPT_SANDBOXING: NO
