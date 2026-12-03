@@ -1,0 +1,13 @@
+name: Xiaoji
+options:
+  bundleIdPrefix: com.xiaoji
+targets:
+  Xiaoji:
+    type: application
+    platform: iOS
+    deploymentTarget: "15.0"
+    sources: [App]
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: com.xiaoji.app
+        INFOPLIST_FILE: App/Info.plist
