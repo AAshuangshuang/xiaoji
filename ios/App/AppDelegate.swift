@@ -6,7 +6,7 @@ import WebKit
     window = UIWindow(frame: UIScreen.main.bounds)
     let vc = UIViewController()
     let wv = WKWebView(frame: UIScreen.main.bounds)
-    wv.load(URLRequest(url: URL(string: "https://112.124.10.56/")!))
+    wv.load(URLRequest(url: URL(string: "https://xiaoji.ltd/")!))
     vc.view = wv
     window?.rootViewController = vc
     window?.makeKeyAndVisible()
